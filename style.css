@@ -18,3 +18,27 @@ section{padding:92px 0}.eyebrow{font-size:.78rem;color:#0b5cff;font-weight:900;l
 .seo-area-text h3{font-size:1.08rem;color:#07162f;font-weight:900;margin-bottom:8px}
 .seo-area-text p{color:#64748b;font-size:.93rem;font-weight:600;line-height:1.75;margin-top:8px}
 #blog-list a:focus-visible,.nav-call:focus-visible,.btn-main:focus-visible,.btn-sub:focus-visible,.float-call:focus-visible{outline:3px solid rgba(11,92,255,.38);outline-offset:3px}
+
+/* ---- 2026-12 개선: FAQ, 블로그 더보기, 버튼 강조, 스크롤 등장 ---- */
+.blog-more{text-align:center;margin-top:34px}
+.btn-more{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:900;transition:.22s}
+.btn-more:hover{background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,92,255,.28)}
+.faq{background:#fff}
+.faq-list{display:grid;gap:12px;max-width:860px}
+.faq-item{background:var(--bg);border:1px solid #e4edf8;border-radius:20px;transition:.22s}
+.faq-item[open]{background:#fff;border-color:rgba(11,92,255,.35);box-shadow:0 14px 38px rgba(5,22,50,.09)}
+.faq-item summary{list-style:none;cursor:pointer;padding:20px 56px 20px 24px;font-weight:900;color:#07162f;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:22px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#e3efff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.2rem;line-height:1;transition:.22s}
+.faq-item[open] summary::after{content:'−';background:var(--blue);color:#fff}
+.faq-item p{padding:0 24px 22px;color:#475569;font-weight:600;line-height:1.75}
+.faq-item summary:focus-visible{outline:3px solid rgba(11,92,255,.38);outline-offset:3px;border-radius:20px}
+.btn-main{position:relative;overflow:hidden;animation:callglow 2.4s ease-in-out infinite}
+.btn-main::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes callglow{0%,100%{box-shadow:0 18px 42px rgba(11,92,255,.31)}50%{box-shadow:0 18px 52px rgba(11,92,255,.55),0 0 0 7px rgba(11,92,255,.12)}}
+@keyframes shine{0%,55%{left:-70%}100%{left:130%}}
+.mini-call{transition:.22s}.mini-call:hover{background:var(--blue);transform:translateY(-2px)}
+.cta-tel{transition:.22s}.cta-tel:hover{color:var(--orange)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.btn-main,.btn-main::after,.float-call{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}

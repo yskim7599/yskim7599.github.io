@@ -65,4 +65,32 @@ function escapeAttribute(value) {
   return escapeHtml(value).replaceAll("`", "&#096;");
 }
 
-fetchPosts();
+function revealOnScroll(nodes) {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("in");
+      io.unobserve(el);
+      // 등장 후에는 reveal 클래스를 제거해 카드 hover 효과가 정상 동작하게 한다
+      setTimeout(() => el.classList.remove("reveal", "in"), 1200);
+    });
+  }, { threshold: 0.12 });
+
+  nodes.forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--d", `${Math.min(i % 6, 5) * 80}ms`);
+    io.observe(el);
+  });
+
+  // 안전장치: 어떤 이유로 관찰이 실패해도 3초 뒤에는 모두 보이게 한다
+  setTimeout(() => nodes.forEach((el) => el.classList.add("in")), 3000);
+}
+
+revealOnScroll(document.querySelectorAll(
+  ".trust-item, .svc-card, .step, .faq-item, .seo-area-text, .cta-box"
+));
+fetchPosts().then(() => revealOnScroll(document.querySelectorAll("#blog-list li")));
