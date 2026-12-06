@@ -215,3 +215,9 @@ h1{font-size:clamp(2.5rem,5.4vw,4.4rem);text-shadow:0 4px 24px rgba(0,0,0,.45)}
 }
 
 .hc-photos img{height:auto}
+
+.hc-map{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 12px}
+
+.hc-photos a{display:block;overflow:hidden;border-radius:12px}
+.hc-photos a img{transition:transform .35s ease}
+.hc-photos a:hover img{transform:scale(1.06)}

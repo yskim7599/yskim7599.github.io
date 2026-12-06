@@ -7,6 +7,7 @@ async function fetchPosts() {
     });
     const posts = await response.json();
 
+    renderHeroGallery(posts);
     listEl.innerHTML = "";
 
     if (!Array.isArray(posts) || posts.length === 0) {
@@ -43,6 +44,30 @@ async function fetchPosts() {
   } catch (e) {
     listEl.innerHTML = '<li class="blog-empty">블로그 글을 불러오지 못했습니다.</li>';
   }
+}
+
+function renderHeroGallery(posts) {
+  const box = document.getElementById("hero-gallery");
+  if (!box || !Array.isArray(posts)) return;
+  const safe = (u) => /^https?:\/\//.test(u || "");
+  const items = posts.filter((p) => safe(p.thumbnail)).slice(0, 3);
+  if (!items.length) return;
+  box.innerHTML = "";
+  items.forEach((p) => {
+    const a = document.createElement("a");
+    a.href = safe(p.link) ? p.link : "https://blog.naver.com/myong4405";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", p.title || "최근 작업 현장");
+    const img = document.createElement("img");
+    img.src = p.thumbnail;
+    img.alt = p.title || "최근 작업 현장";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    a.appendChild(img);
+    box.appendChild(a);
+  });
 }
 
 function formatDate(rawDate) {
