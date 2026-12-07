@@ -385,3 +385,4 @@ h1 .hot{color:var(--yellow);font-size:1.22em;display:inline-block;margin-top:2px
 
 .footer-photo{display:block;width:120px;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 @media(min-width:901px){.footer-inner{grid-template-columns:minmax(220px,300px) 1fr 161px}.footer-photo{width:161px;height:auto}}
+.hero-areas b{color:var(--yellow);font-size:1.18em;font-weight:900;letter-spacing:-.01em}
