@@ -309,3 +309,14 @@ h1 .hot{color:var(--yellow);font-size:1.22em;display:inline-block;margin-top:2px
 }
 .nav-pill b{white-space:nowrap}
 @media(max-width:640px){.nav-pill b{font-size:.95rem}.nav-pill{gap:8px;padding:7px 12px}}
+
+/* 글씨 가독성: 글씨 영역은 진한 파란 하늘, 구름은 오른쪽으로 */
+.hero{background:linear-gradient(180deg,#1553b8 0,#2370d6 300px,#2f80e4 500px,#6fb0f2 590px,#e9f1fc 690px,#e9f1fc 100%)}
+.hero::before{background:
+  linear-gradient(90deg,rgba(10,55,150,.6) 0%,rgba(10,55,150,.32) 45%,rgba(10,55,150,0) 68%),
+  radial-gradient(ellipse 230px 60px at 56% 18%,rgba(255,255,255,.28),transparent 70%),
+  radial-gradient(ellipse 200px 55px at 84% 12%,rgba(255,255,255,.45),transparent 70%)}
+.hero-kicker,.hero-desc,.hero-areas,.hero-svc a{text-shadow:0 1px 3px rgba(0,25,90,.7),0 2px 14px rgba(0,25,90,.6)}
+.hero-areas{color:#fff}
+@media(max-width:640px){.hero{background:linear-gradient(180deg,#1553b8 0,#2a79de 420px,#6fb0f2 540px,#e9f1fc 660px)}
+.hero::before{background:radial-gradient(ellipse 200px 55px at 80% 15%,rgba(255,255,255,.35),transparent 70%)}}
