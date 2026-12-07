@@ -50,7 +50,7 @@ function renderHeroGallery(posts) {
   const box = document.getElementById("hero-gallery");
   if (!box || !Array.isArray(posts)) return;
   const safe = (u) => /^https?:\/\//.test(u || "");
-  const items = posts.filter((p) => safe(p.thumbnail)).slice(0, 6);
+  const items = posts.filter((p) => safe(p.thumbnail)).slice(0, 3);
   if (!items.length) return;
   box.innerHTML = "";
   items.forEach((p) => {
