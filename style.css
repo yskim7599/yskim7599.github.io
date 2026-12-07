@@ -382,3 +382,5 @@ h1 .hot{color:var(--yellow);font-size:1.22em;display:inline-block;margin-top:2px
   .hc-photos a{min-height:96px}
 }
 .svc-icon{background:linear-gradient(135deg,#fff6cf,#ffe58a);color:var(--blue)}
+
+.footer-photo{display:block;width:120px;height:auto;margin-top:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
