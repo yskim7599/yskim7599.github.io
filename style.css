@@ -223,3 +223,11 @@ h1{font-size:clamp(2.5rem,5.4vw,4.4rem);text-shadow:0 4px 24px rgba(0,0,0,.45)}
 .hc-photos a:hover img{transform:scale(1.06)}
 .hc-photos{align-content:start}
 .hero-inner{padding-bottom:28px}
+
+/* 갤러리 카드: 카드 높이에 맞춰 사진이 아래 빈 공간까지 채우도록 */
+.hc-gallery{display:flex;flex-direction:column}
+.hc-photos{flex:1;grid-auto-rows:1fr;align-content:stretch}
+.hc-photos a{position:relative;aspect-ratio:4/3;min-height:0}
+.hc-photos a img,.hc-photos>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.hc-photos>img{position:static;aspect-ratio:4/3}
+.hc-photos a{aspect-ratio:auto;min-height:96px}
